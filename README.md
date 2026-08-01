@@ -70,7 +70,7 @@ Built entirely from our provided competition kit — no extra hardware purchased
 
 ## 👥 Team
 
-- Shakthi Ramachandran N — Team Lead
+- Shakthi Ramachandran N
 - Ragulkrishnan V
 - Sathish
 
