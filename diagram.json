@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "author": "SignSense Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -160, "left": 300, "attrs": { "pins": "i2c" } },
+
+    { "type": "board-mfrc522", "id": "rfid1", "top": 200, "left": 300, "attrs": {} },
+
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 320, "left": -40, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn2", "top": 320, "left": 20, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn3", "top": 320, "left": 80, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn4", "top": 320, "left": 140, "attrs": {} },
+
+    { "type": "wokwi-buzzer", "id": "buzzer_active", "top": -80, "left": 500, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer_passive", "top": 0, "left": 500, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "led_ready", "top": 80, "left": 500, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_process", "top": 140, "left": 500, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_error", "top": 200, "left": 500, "attrs": { "color": "red" } },
+
+    { "type": "wokwi-potentiometer", "id": "pot_sensitivity", "top": 320, "left": 220, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "switch_mode", "top": 200, "left": -140, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:5V", "lcd:VCC", "red", [ "v20", "*", "h-20" ] ],
+    [ "uno:GND.2", "lcd:GND", "black", [ "v24", "*", "h-24" ] ],
+    [ "uno:A4", "lcd:SDA", "green", [ "v28", "*", "h-28" ] ],
+    [ "uno:A5", "lcd:SCL", "blue", [ "v32", "*", "h-32" ] ],
+
+    [ "uno:3.3V", "rfid1:3.3V", "red", [ "h40", "v40" ] ],
+    [ "uno:GND.1", "rfid1:GND", "black", [ "h44", "v44" ] ],
+    [ "uno:9", "rfid1:RST", "green", [ "h48", "v48" ] ],
+    [ "uno:10", "rfid1:SDA", "green", [ "h52", "v52" ] ],
+    [ "uno:11", "rfid1:MOSI", "yellow", [ "h56", "v56" ] ],
+    [ "uno:12", "rfid1:MISO", "orange", [ "h60", "v60" ] ],
+    [ "uno:13", "rfid1:SCK", "purple", [ "h64", "v64" ] ],
+
+    [ "btn1:1.l", "uno:2", "green", [ "v20" ] ],
+    [ "btn1:2.l", "uno:GND.1", "black", [ "v24" ] ],
+    [ "btn2:1.l", "uno:3", "green", [ "v20" ] ],
+    [ "btn2:2.l", "uno:GND.1", "black", [ "v24" ] ],
+    [ "btn3:1.l", "uno:4", "green", [ "v20" ] ],
+    [ "btn3:2.l", "uno:GND.1", "black", [ "v24" ] ],
+    [ "btn4:1.l", "uno:5", "green", [ "v20" ] ],
+    [ "btn4:2.l", "uno:GND.1", "black", [ "v24" ] ],
+
+    [ "uno:6", "buzzer_active:1", "green", [ "h20" ] ],
+    [ "buzzer_active:2", "uno:GND.2", "black", [ "h24" ] ],
+    [ "uno:7", "buzzer_passive:1", "green", [ "h20" ] ],
+    [ "buzzer_passive:2", "uno:GND.2", "black", [ "h24" ] ],
+
+    [ "uno:8", "led_ready:A", "green", [ "h20" ] ],
+    [ "led_ready:C", "uno:GND.2", "black", [ "h24" ] ],
+    [ "uno:A0", "led_process:A", "green", [ "h20" ] ],
+    [ "led_process:C", "uno:GND.2", "black", [ "h24" ] ],
+    [ "uno:A1", "led_error:A", "green", [ "h20" ] ],
+    [ "led_error:C", "uno:GND.2", "black", [ "h24" ] ],
+
+    [ "pot_sensitivity:VCC", "uno:5V", "red", [ "v20" ] ],
+    [ "pot_sensitivity:GND", "uno:GND.1", "black", [ "v24" ] ],
+    [ "pot_sensitivity:SIG", "uno:A2", "green", [ "v28" ] ],
+
+    [ "switch_mode:common", "uno:A3", "green", [ "v20" ] ],
+    [ "switch_mode:1", "uno:GND.1", "black", [ "v24" ] ]
+  ]
+}
