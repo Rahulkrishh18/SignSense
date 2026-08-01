@@ -2,7 +2,7 @@
 
 **A wearable device that lets the Deaf/Mute community and hearing people have real, two-way conversations — built entirely from a single Arduino component kit.**
 
-Built for [Hackathon/Event Name] · Team [Your Team Name] · [College Name], [Country]
+Built for Arduino Project ·St.Joseph's College of Engineering, Chennai
 
 ---
 
