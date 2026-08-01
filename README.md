@@ -78,4 +78,4 @@ Built entirely from our provided competition kit — no extra hardware purchased
 
 ## 📄 License
 
-This project was built for [Hackathon/Event Name]. Feel free to explore and adapt with credit.
+This project was built for [Hackathon purposes(IEEE)]. Feel free to explore and adapt with credit.
